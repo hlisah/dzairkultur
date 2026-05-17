@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DZAIR KULTUR — Immersion Tassili</title>
+    <style>
+        /* --- SYSTEM DESIGN ÉDITORIAL (DESKTOP) --- */
+        :root {
+            --bg-color: #060608;
+            --text-color: #f5f5f7;
+            --accent-color: #00e676;
+            --card-bg: #111113;
+            --sidebar-width: 400px;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 60px;
+            max-width: calc(100vw - var(--sidebar-width));
+        }
+
+        .back-nav { margin-bottom: 30px; }
+        .back-link {
+            color: #555; text-decoration: none; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 2px; transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent-color); }
+
+        /* --- LECTEUR AUDIO AVANT-GARDE --- */
+        .audio-hero-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #0b0b0d 0%, #171c18 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #1c1c1f;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+        }
+
+        /* Image du Tassili en arrière-plan discret */
+        .audio-bg-image {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            filter: grayscale(100%) contrast(120%);
+            z-index: 1;
+        }
+
+        /* Onde sonore animée en CSS */
+        .soundwave-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 80px;
+            margin-bottom: 40px;
+        }
+
+        .wave-bar {
+            width: 4px;
+            height: 15px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            opacity: 0.3;
+            transform: scaleY(0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Classe d'animation déclenchée en lecture */
+        .playing .wave-bar {
+            animation: bounce 1.2s ease-in-out infinite alternate;
+        }
+        
+        .playing .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 40px; }
+        .playing .wave-bar:nth-child(3) { animation-delay: 0.4s; height: 65px; }
+        .playing .wave-bar:nth-child(4) { animation-delay: 0.1s; height: 25px; }
+        .playing .wave-bar:nth-child(5) { animation-delay: 0.6s; height: 75px; }
+        .playing .wave-bar:nth-child(6) { animation-delay: 0.3s; height: 50px; }
+        .playing .wave-bar:nth-child(7) { animation-delay: 0.5s; height: 20px; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.3); opacity: 0.4; }
+            100% { transform: scaleY(1.1); opacity: 1; box-shadow: 0 0 15px var(--accent-color); }
+        }
+
+        /* Contrôles du lecteur audio */
+        .audio-controls {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .play-btn {
+            background: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 4px; 
+        }
+        .play-btn:hover {
+            background: var(--accent-color);
+            transform: scale(1.08);
+            box-shadow: 0 0 25px rgba(0, 230, 118, 0.4);
+        }
+
+        .audio-meta-info {
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Module de Cohérence Cardiaque */
+        .therapy-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: #00e676;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pulse-dot {
+            width: 8px; height: 8px; background: #00e676; border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 50% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(0.8); opacity: 0.5; } }
+
+        /* --- CORPS DE LA PAGE --- */
+        .article-body { max-width: 800px; }
+        .article-tag { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-color); margin-bottom: 10px; font-weight: 600; }
+        .article-title { font-size: 3rem; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 25px; }
+        .article-lead { font-size: 1.25rem; color: #d1d1d6; line-height: 1.6; margin-bottom: 30px; font-weight: 300; }
+
+        /* --- SIDEBAR IA --- */
+        .sidebar-ia {
+            width: var(--sidebar-width); position: fixed; right: 0; top: 0; bottom: 0;
+            background: linear-gradient(180deg, #0d0d10 0%, #060608 100%); border-left: 1px solid #1c1c1f;
+            display: flex; flex-direction: column; padding: 40px 30px; z-index: 10;
+        }
+        .ia-header { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+        .ia-status { width: 12px; height: 12px; background: var(--accent-color); border-radius: 50%; box-shadow: 0 0 12px var(--accent-color); }
+        .ia-header h3 { font-size: 1.2rem; font-weight: 700; }
+        .ia-chatbox { flex: 1; background: rgba(255,255,255,0.01); border-radius: 12px; padding: 20px; overflow-y: auto; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.03); }
+        .message.bot { color: #d1d1d6; border-left: 3px solid var(--accent-color); padding-left: 15px; line-height: 1.6; font-size: 0.95rem; }
+        .ia-input-zone { display: flex; gap: 12px; }
+        .ia-input { flex: 1; background: #141418; border: 1px solid #25252e; border-radius: 10px; padding: 16px; color: var(--text-color); font-size: 0.95rem; }
+        .ia-input:focus { outline: none; border-color: var(--accent-color); }
+        .ia-btn { background: var(--text-color); color: var(--bg-color); border: none; padding: 0 24px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+        /* --- MEDIA QUERIES : ADAPTATION SMARTPHONE (RESPONSIVE) --- */
+        @media (max-width: 1024px) {
+            body {
+                flex-direction: column;
+                overflow-x: hidden;
+            }
+
+            .main-content {
+                max-width: 100vw;
+                padding: 30px 20px;
+            }
+
+            .audio-hero-container {
+                height: 320px;
+                margin-bottom: 30px;
+            }
+
+            .soundwave-container {
+                height: 60px;
+                margin-bottom: 25px;
+            }
+
+            .play-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+            }
+
+            .article-title {
+                font-size: 2.2rem;
+            }
+
+            .sidebar-ia {
+                width: 100vw;
+                position: relative;
+                border-left: none;
+                border-top: 1px solid #1c1c1f;
+                padding: 40px 20px;
+            }
+
+            .ia-chatbox {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <nav class="back-nav">
+            <a href="index.html" class="back-link">← Retour aux productions</a>
+        </nav>
+
+        <div class="audio-hero-container" id="playerContainer">
+            <img src="tassili.png" class="audio-bg-image" alt="Tassili Sahara Background">
+            
+            <div class="therapy-badge">
+                <div class="pulse-dot"></div>
+                <span>Mode Restauration Cognitive : Actif</span>
+            </div>
+
+            <audio id="tassiliAudio" src="tassili.mp3" preload="auto"></audio>
+
+            <div class="soundwave-container">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+
+            <div class="audio-controls">
+                <button class="play-btn" id="playBtn">▶</button>
+                <div class="audio-meta-info">Audio Spatialisé 8D — 432Hz Binaural</div>
+            </div>
+        </div>
+
+        <article class="article-body">
+            <div class="article-tag">Axe 02 — Audio-thérapie & Médias non-linéaires</div>
+            <h2 class="article-title">Tassili n'Ajjer : Échapper à la fragmentation cognitive.</h2>
+            <p class="article-lead">
+                Ce paysage sonore combine des enregistrements psychoacoustiques réels du désert algérien (le vent du Sahara, les résonances des plateaux de grès) et des fréquences de re-synchronisation neuronale. Face à l'hyper-stimulation anxiogène générée par les algorithmes des réseaux sociaux, ce module propose un usage thérapeutique de la culture : utiliser le smartphone comme un outil d'apaisement et de reconnexion intime à la géo-histoire du patrimoine.
+            </p>
+        </article>
+    </div>
+
+    <aside class="sidebar-ia">
+        <div class="ia-header">
+            <div class="ia-status"></div>
+            <h3>Massinissa</h3>
+        </div>
+        
+        <div class="ia-chatbox">
+            <div class="message bot">
+                <strong>Massinissa :</strong> Installe-toi confortablement et mets ton casque. Le son que tu entends simule une nuit claire dans le canyon de Séfar. Ferme les yeux. Pendant que l'onde sonore calme ton rythme cardiaque, veux-tu que je te décrive les fresques rupestres vieilles de 10 000 ans gravées sur ces murs que tu écoutes ? Elles racontent un temps où le Sahara était une forêt luxuriance.
+            </div>
+        </div>
+
+        <div class="ia-input-zone">
+            <input type="text" class="ia-input" placeholder="Dis-lui comment tu te sens ou demande l'histoire de Séfar...">
+            <button class="ia-btn">Écouter</button>
+        </div>
+    </aside>
+
+    <script>
+        const audio = document.getElementById('tassiliAudio');
+        const playBtn = document.getElementById('playBtn');
+        const playerContainer = document.getElementById('playerContainer');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '❚❚'; 
+                playBtn.style.paddingLeft = '0px'; 
+                playerContainer.classList.add('playing'); 
+            } else {
+                audio.pause();
+                playBtn.textContent = '▶'; 
+                playBtn.style.paddingLeft = '4px';
+                playerContainer.classList.remove('playing'); 
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            playBtn.textContent = '▶';
+            playBtn.style.paddingLeft = '4px';
+            playerContainer.classList.remove('playing');
+        });
+    </script>
+
+</body>
+</html>
