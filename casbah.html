@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DZAIR KULTUR — La Casbah Réinventée</title>
+    <style>
+        /* --- SYSTEM DESIGN ÉDITORIAL (DESKTOP) --- */
+        :root {
+            --bg-color: #08080a;
+            --text-color: #f5f5f7;
+            --accent-color: #00e676;
+            --card-bg: #121214;
+            --sidebar-width: 400px;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- CONTENU PRINCIPAL (GAUCHE) --- */
+        .main-content {
+            flex: 1;
+            padding: 40px 60px;
+            max-width: calc(100vw - var(--sidebar-width));
+        }
+
+        /* Bouton Retour */
+        .back-nav {
+            margin-bottom: 30px;
+        }
+        .back-link {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- LECTEUR VIDÉO IMMERSIF (INTERACTIF) --- */
+        .video-hero-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #1c1c1f;
+            margin-bottom: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        /* Simulation de la vidéo d'archive restaurée par IA */
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        /* Interface de contrôle de l'innovation IA */
+        .ia-overlay-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            background: rgba(8, 8, 10, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 20px 30px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            z-index: 5;
+        }
+
+        .control-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        .control-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Slider interactif Histoire vs IA */
+        .slider-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .slider-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+        .slider-label.active {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        .interactive-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: #333;
+            outline: none;
+        }
+        .interactive-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* --- CONTENU TEXTE ÉDITORIAL --- */
+        .article-body {
+            max-width: 800px;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .article-lead {
+            font-size: 1.25rem;
+            color: #d1d1d6;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- PANNEAU LATÉRAL FIXE : IA COMPAGNON (DROITE) --- */
+        .sidebar-ia {
+            width: var(--sidebar-width);
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, #0f0f12 0%, #070709 100%);
+            border-left: 1px solid #1c1c1f;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 30px;
+            z-index: 10;
+        }
+
+        .ia-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .ia-status {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent-color);
+        }
+
+        .ia-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .ia-chatbox {
+            flex: 1;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .message {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .message.bot {
+            color: #d1d1d6;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        .ia-input-zone {
+            display: flex;
+            gap: 12px;
+        }
+
+        .ia-input {
+            flex: 1;
+            background: #16161a;
+            border: 1px solid #2c2c35;
+            border-radius: 10px;
+            padding: 16px;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .ia-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: #1c1c24;
+        }
+
+        .ia-btn {
+            background: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 0 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZONE DE CONTENU PRINCIPALE (GAUCHE) -->
+    <div class="main-content">
+        <nav class="back-nav">
+            <a href="index.html" class="back-link">← Retour aux productions</a>
+        </nav>
+
+        <!-- LECTEUR DE PATRIMOINE IMMERSIF -->
+        <div class="video-hero-container">
+            <!-- Utilisation de ton image "casbah.png" comme support de la vidéo IA -->
+            <img src="casbah.png" class="video-placeholder" alt="Restauration de la Casbah par IA">
+            
+            <!-- Contrôles de l'expérience interactive -->
+            <div class="ia-overlay-controls">
+                <div class="control-info">
+                    <h4>Restauration Spatiale Continue</h4>
+                    <p class="media-desc">Utilise le curseur pour voyager entre les époques.</p>
+                </div>
+                
+                <div class="slider-container">
+                    <span class="slider-label">1920 (Archive)</span>
+                    <input type="range" min="0" max="100" value="50" class="interactive-slider" id="eraSlider">
+                    <span class="slider-label active">2026 (Vision IA)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENU DU PARCOURS CULTUREL -->
+        <article class="article-body">
+            <div class="article-meta">Axe 03 — Sauvegarde Virtuelle algorithmique</div>
+            <h2 class="article-title">La Casbah : Architecture d'une résistance invisible.</h2>
+            <p class="article-lead">
+                Plus qu'un alignement de pierres et d'andalouseries architecturales, la Casbah d'Alger est un labyrinthe de mémoire. Face à la disparition progressive de certaines structures physiques, l'intelligence artificielle générative propose ici un archivage dynamique non-destructif, permettant aux nouvelles générations de s'approprier un urbanisme mythique à travers l'écran.
+            </p>
+        </article>
+    </div>
+
+    <!-- PANNEAU LATÉRAL DROIT : L'IA COMPAGNON EN CONTEXTE -->
+    <aside class="sidebar-ia">
+        <div class="ia-header">
+            <div class="ia-status"></div>
+            <h3>Massinissa</h3>
+        </div>
+        
+        <div class="ia-chatbox">
+            <div class="message bot">
+                <strong>Massinissa :</strong> Tu observes actuellement la ruelle *Sidi M'hamed Chérif* restaurée. Sais-tu que la structure asymétrique de ces maisons permettait de garder la fraîcheur même en plein été, tout en protégeant l'intimité des familles ? Dis-moi si tu veux que je te décrive la vie des jeunes de ton âge dans ces quartiers il y a un siècle.
+            </div>
+        </div>
+
+        <div class="ia-input-zone">
+            <input type="text" class="ia-input" placeholder="Demande des détails sur ce lieu ou partage une pensée...">
+            <button class="ia-btn">Analyser</button>
+        </div>
+    </aside>
+
+</body>
+</html>
